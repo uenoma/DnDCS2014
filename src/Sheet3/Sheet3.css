@@ -42,6 +42,6 @@
 
 @media print{
   .Sheet3Checkbox {
-    display: none;
+    opacity: 0;
   }
 }
