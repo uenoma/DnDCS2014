@@ -31,6 +31,90 @@ const source = {
   ],
   resource_links: [{ resource: { name: 'Level 1 Spell Slots' }, evaluated_max: 3, remaining: 0 }],
 };
+const beyondApiResponse = {
+  success: true,
+  data: {
+    name: 'Lander',
+    username: 'Player',
+    currentXp: 926,
+    stats: [15, 9, 12, 10, 15, 10].map((value, index) => ({ id: index + 1, value })),
+    bonusStats: [],
+    overrideStats: [],
+    modifiers: {
+      race: [
+        { type: 'bonus', subType: 'strength-score', value: 1 },
+        { type: 'bonus', subType: 'wisdom-score', value: 1 },
+        { type: 'proficiency', subType: 'perception' },
+      ],
+      class: [
+        { type: 'proficiency', subType: 'wisdom-saving-throws' },
+        { type: 'proficiency', subType: 'charisma-saving-throws' },
+        { type: 'proficiency', subType: 'history' },
+        { type: 'proficiency', subType: 'insight' },
+      ],
+      background: [{ type: 'proficiency', subType: 'religion' }],
+    },
+    classes: [{
+      id: 1,
+      level: 2,
+      hitDiceUsed: 1,
+      definition: {
+        name: 'Cleric',
+        hitDice: 8,
+        spellCastingAbilityId: 5,
+        spellRules: {
+          multiClassSpellSlotDivisor: 1,
+          levelSpellSlots: [[0], [2], [3]],
+        },
+      },
+      classFeatures: [{
+        definition: {
+          name: 'Divine Domain',
+          description: '<p>Tempest feature.</p><ul><li>Extra effect &amp; use.</li></ul>',
+          requiredLevel: 1,
+        },
+      }],
+    }],
+    race: {
+      baseRaceId: 1,
+      baseName: 'Human',
+      fullName: 'Variant Human',
+      weightSpeeds: { normal: { walk: 30 } },
+    },
+    background: { definition: { name: 'Acolyte' } },
+    baseHitPoints: 15,
+    bonusHitPoints: null,
+    overrideHitPoints: null,
+    removedHitPoints: 1,
+    temporaryHitPoints: 0,
+    currencies: { cp: 0, sp: 0, gp: 46, ep: 0, pp: 0 },
+    spellSlots: [{ level: 1, used: 1 }],
+    classSpells: [{
+      spells: [
+        { definition: { name: 'Guidance', level: 0 }, prepared: false },
+        { definition: { name: 'Cure Wounds', level: 1 }, prepared: true },
+      ],
+    }],
+    inventory: [
+      { equipped: true, quantity: 1, definition: { name: 'Chain Mail', filterType: 'Armor', armorClass: 16, armorTypeId: 3 } },
+      { equipped: true, quantity: 1, definition: { name: 'Shield', filterType: 'Armor', armorClass: 2, armorTypeId: 4 } },
+      {
+        equipped: true,
+        quantity: 1,
+        definition: {
+          name: 'Warhammer', filterType: 'Weapon', attackType: 1,
+          damage: { diceString: '1d8' }, damageType: 'Bludgeoning', properties: [],
+        },
+      },
+    ],
+    traits: { personalityTraits: 'Optimistic', ideals: 'Power', bonds: 'Faith', flaws: 'Obsessive' },
+    notes: { backstory: 'Acolyte story' },
+    feats: [{ definition: { name: 'War Caster', description: '<p>Cast during combat.</p>' } }],
+    deathSaves: { successCount: 1, failCount: 2 },
+    inspiration: false,
+    decorations: { avatarUrl: 'https://example.com/avatar.png' },
+  },
+};
 const native = {
   ...convertExternalToAppFormat(source),
   player_name: 'Player', xp: '926', appearance: { value: '', image_url: 'https://example.com/portrait.png' },
@@ -82,8 +166,66 @@ test('preserves native data and handles empty spells, expertise and zero values'
 
 test('rejects invalid external data and too many spells', () => {
   expect(() => convertExternalToAppFormat({ species_id: 1 })).toThrow();
+  expect(() => convertExternalToAppFormat({ success: false, message: 'Character is private' }))
+    .toThrow('Character is private');
+  expect(() => convertExternalToAppFormat({ success: true })).toThrow('キャラクターデータがありません');
   const spell = source.spell_links.find(link => link.spell.level === 0);
   expect(() => convertExternalToAppFormat({ ...source, spell_links: Array(10).fill(spell) })).toThrow('枠数');
+});
+
+test('converts a D&D Beyond API response into the sheet format', () => {
+  const data = convertExternalToAppFormat(beyondApiResponse);
+  expect(data).toMatchObject({
+    name: 'Lander',
+    level: 'Cleric Lv2',
+    player_name: 'Player',
+    species: 'Variant Human',
+    xp: '926',
+    proficiency_bonus: '+2',
+    stats: { strength: '16', wisdom: '16' },
+    saving_throws: { wisdom_save: '5', charisma_save: '2' },
+    skills: { history: '2', insight: '5', perception: '5' },
+    armor_class: { value: '18' },
+    speed: { walk: '30ft' },
+    hp: { value: '14', max: '15' },
+    background: { type: 'Acolyte' },
+    coins: { gp: '46' },
+    spell_class: 'Cleric',
+    spell_modifier: '+3',
+    spell_dc: '13',
+    spell_attack: '+5',
+    appearance: { image_url: 'https://example.com/avatar.png' },
+    death_saves: { successes: [true, false, false], failures: [true, true, false] },
+  });
+  expect(data.actions[0]).toEqual({
+    name: 'Warhammer',
+    attack_bonus: '+5',
+    damage_dice: '1d8+3 Bludgeoning',
+  });
+  expect(data.spells[1]).toMatchObject({
+    slot_num: '3',
+    slot_spent: '1',
+    spell_items: expect.arrayContaining([
+      { checked: true, spell_name: 'Cure Wounds' },
+    ]),
+  });
+  expect(data.spells[2].slot_num).toBe('');
+  expect(data.class_features[0]).toContain('Divine Domain');
+  expect(data.class_features[0]).toContain('Tempest feature.');
+  expect(data.class_features[0]).toContain('Extra effect & use.');
+  expect(data.class_features[0]).toContain('War Caster');
+  expect(data.class_features[0]).toContain('Cast during combat.');
+});
+
+test('imports descriptions from external feature and feat links', () => {
+  const data = convertExternalToAppFormat({
+    ...source,
+    trait_links: [{ trait: { name: 'Feature', description: 'Feature details.' } }],
+    feat_links: [{ feat: { name: 'Feat', description: '<p>Feat details &amp; effects.</p>' } }],
+  });
+  expect(data.class_features[0]).toBe(
+    'Feature\nFeature details.\n\nFeat\nFeat details & effects.'
+  );
 });
 
 test('imports both formats, clears old fields, and exports the external data', async () => {
@@ -100,7 +242,6 @@ test('imports both formats, clears old fields, and exports the external data', a
   expect(document.getElementById('ImageUrl').value).toBe('');
   expect(document.getElementById('ArmorClassValue').value).toBe('18');
   expect(document.getElementById('spell_name1_0').value).toBe('Cure Wounds');
-
   const createObjectURL = jest.fn(() => 'blob:test');
   const revokeObjectURL = jest.fn();
   URL.createObjectURL = createObjectURL;
@@ -116,6 +257,12 @@ test('imports both formats, clears old fields, and exports the external data', a
   expect(exported.actions[1].attack_bonus).toBe('+5');
   blob.mockRestore();
   click.mockRestore();
+
+  upload(beyondApiResponse);
+  await waitFor(() => expect(document.getElementById('Sheet1Name').value).toBe('Lander'));
+  expect(document.getElementById('BasicInfoPlayerName').value).toBe('Player');
+  expect(document.getElementById('ArmorClassValue').value).toBe('18');
+  expect(document.getElementById('spell_name1_0').value).toBe('Cure Wounds');
 });
 
 test('reports invalid JSON without replacing the current character', async () => {

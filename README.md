@@ -6,10 +6,17 @@ This project was bootstrapped with [Create React App](https://github.com/faceboo
 
 JSON欄から、このシートのJSONまたは `sample/変換元データ.json` と同じ外部形式を読み込めます。
 外部形式では、能力値・技能・セーヴ、HP、装備、呪文などを取り込みます。名称や説明は元の言語のままです。
+特徴・特技は、データに説明があれば名前と説明を取り込みます。
 画像オブジェクトから画像URLは取得できません。外部データにない項目は空欄になります。
 ACや各種ボーナスは基本的な能力値・習熟・装備修正から計算するため、特殊な効果は読み込み後に確認してください。
 攻撃欄は装備中の攻撃を最大5件まで取り込みます。呪文がシートの枠数を超える場合はエラーになります。
 元データと別のキャラクターシートでHPや経験点などが異なる場合は、元データの値を使用します。
+
+D&D Beyondの公開キャラクターは、次のAPIレスポンスをJSONファイルとして保存し、JSON欄のファイル選択から読み込めます。
+
+`https://character-service.dndbeyond.com/character/v5/character/{ID}?includeCustomItems=true`
+
+`{ID}` はキャラクターIDに置き換えてください。ブラウザーでAPI URLを開き、表示されたJSONを `.json` ファイルとして保存してから読み込みます。キャラクターページのURLを直接読み込む機能ではありません。
 
 ## Available Scripts
 
