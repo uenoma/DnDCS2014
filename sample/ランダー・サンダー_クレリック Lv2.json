@@ -1,0 +1,694 @@
+{
+  "name": "ランダー・サンダー",
+  "level": "クレリック Lv2",
+  "player_name": "うめ",
+  "species": "ヒューマン",
+  "alignment": "中立にして善",
+  "xp": "926",
+  "password": "",
+  "basic_info": {
+    "age": "27歳",
+    "height": "173cm",
+    "weight": "65kg",
+    "eyes": "黒",
+    "skin": "白",
+    "hair": "黒"
+  },
+  "stats": {
+    "strength": "16",
+    "dexterity": "9",
+    "constitution": "12",
+    "intelligence": "10",
+    "wisdom": "16",
+    "charisma": "10"
+  },
+  "saving_throws": {
+    "strength_save_checked": false,
+    "dexterity_save_checked": false,
+    "constitution_save_checked": false,
+    "intelligence_save_checked": false,
+    "wisdom_save_checked": true,
+    "charisma_save_checked": true,
+    "strength_save": "3",
+    "dexterity_save": "-1",
+    "constitution_save": "1",
+    "intelligence_save": "0",
+    "wisdom_save": "5",
+    "charisma_save": "2"
+  },
+  "proficiency_bonus": "+2",
+  "inspiration": false,
+  "skills": {
+    "acrobatics_checked": false,
+    "animal_handling_checked": false,
+    "arcana_checked": false,
+    "athletics_checked": false,
+    "deception_checked": false,
+    "history_checked": true,
+    "insight_checked": true,
+    "intimidation_checked": false,
+    "investigation_checked": false,
+    "medicine_checked": false,
+    "nature_checked": false,
+    "perception_checked": true,
+    "performance_checked": false,
+    "persuasion_checked": true,
+    "religion_checked": true,
+    "sleight_of_hand_checked": false,
+    "stealth_checked": false,
+    "survival_checked": false,
+    "acrobatics": "-1",
+    "animal_handling": "3",
+    "arcana": "0",
+    "athletics": "3",
+    "deception": "0",
+    "history": "2",
+    "insight": "5",
+    "intimidation": "0",
+    "investigation": "0",
+    "medicine": "3",
+    "nature": "0",
+    "perception": "5",
+    "performance": "0",
+    "persuasion": "2",
+    "religion": "2",
+    "sleight_of_hand": "-1",
+    "stealth": "-1",
+    "survival": "3"
+  },
+  "passive_perception": "15",
+  "proficiency": {
+    "text": "鎧習：軽装鎧、中装鎧、重装鎧(嵐)、盾\n武器：単純武器、軍用武器(嵐)\n道具；ー\n言語：共通語、ドワーフ語、森語、地下共通語"
+  },
+  "armor_class": {
+    "value": "18"
+  },
+  "initiative": "-1",
+  "speed": {
+    "walk": "30ft"
+  },
+  "hp": {
+    "value": "15",
+    "max": "15",
+    "temp": "0",
+    "hit_dice": "0",
+    "hit_dice_spent": "2d8"
+  },
+  "death_saves": {
+    "successes": [
+      false,
+      false,
+      false
+    ],
+    "failures": [
+      false,
+      false,
+      false
+    ]
+  },
+  "actions": [
+    {
+      "name": "ウォーハンマー",
+      "attack_bonus": "+5",
+      "damage_dice": "1d8+3 殴打"
+    },
+    {
+      "name": "ハンドアックス",
+      "attack_bonus": "+5",
+      "damage_dice": "1d6+3 斬撃"
+    },
+    {
+      "name": "",
+      "attack_bonus": "",
+      "damage_dice": ""
+    },
+    {
+      "name": "",
+      "attack_bonus": "",
+      "damage_dice": ""
+    },
+    {
+      "name": "",
+      "attack_bonus": "",
+      "damage_dice": ""
+    }
+  ],
+  "action_memo": "嵐の怒り：3/3",
+  "equipment": {
+    "value": "聖印×2、マニ車、お香５本、法衣、\n普通の服１、ベルトポーチ\nウォーハンマー、ハンドアックス\nチェインメイル、シールド、聖印\n\n探検家パック\n背負い袋、携帯用寝具、\n炊事用具、ほくち箱、\n松明10本、保存食10日分、\n水袋、50ftロープ",
+    "magic_item": [
+      {
+        "name": "",
+        "checked": false
+      },
+      {
+        "name": "",
+        "checked": false
+      },
+      {
+        "name": "",
+        "checked": false
+      }
+    ]
+  },
+  "coins": {
+    "cp": "",
+    "sp": "",
+    "gp": "46",
+    "ep": "",
+    "pp": ""
+  },
+  "background": {
+    "type": "侍祭",
+    "details": [
+      "何ものも私の楽観的な態度を揺るがすことはできない。\nほとんどすべての状況において、聖なる文言やことわざを引用（あるいは誤引用）する。",
+      "権力。私はいつの日かわが教団の頂に登り詰めたい。",
+      "私はいつの日か、私に異端の烙印を押した腐敗した寺院のお偉方に復讐する。",
+      "いったん目標を定めると、そのことしか考えられなくなり、人生における他のあらゆる事柄を置き捨ててしまう。"
+    ]
+  },
+  "class_features": [
+    "＜ヒューマンの特徴＞\n・能力値ボーナス：筋力+1, 判断力+1\n・技能習熟：<知覚>\n・特技：戦場の術者\n　▶︎精神集中ST有利\n　▶︎両手に武器や盾を持っていても動作要素可\n　▶︎機会攻撃で１アクションの呪文発動可\n\n＜クラス特徴＞\n信仰する神：嵐の神ターロス\n\n信仰の領域：嵐\n\n神聖伝道：（休憩毎）\n・アンデッド退散（PHB P63）\n・破壊の怒り：[電撃][雷鳴]のDMGロールが最大\n\n嵐の怒り：（WisMod/LR）（PHB P65）\n　攻撃を受けたらリアクションで発動可。\n　【敏捷力】ST失敗で2d8の[電撃]or[雷鳴]DMG\n　ST成功でダメージ半減。"
+  ],
+  "appearance": {
+    "value": "",
+    "image_url": "https://dndhideout.com/images/ランダー.png"
+  },
+  "organization": {
+    "symbol_name": "ターロス",
+    "symbol": "",
+    "image_url": "https://dndhideout.com/images/talos.jpg",
+    "texts": [
+      "信仰する神：ターロス",
+      ""
+    ]
+  },
+  "backstory": "ランダーは小さな農村で生まれ育った。\n父と母は慈善を重んじる農夫で、幼い頃から両親の献身的な態度を見て育ったランダーは、自然と楽観的で善行を重んじる性格を形成した。\n\nランダーはターロスの神官として村の神殿に支えていたが、神殿の腐敗を目の当たりにし、不当な異端の烙印を押され追放された。\n\nその後、彼女は巡礼の旅に出て、ターロスの教えを広める一方で、腐敗した寺院の改革を誓った。教団で頂点に立つ夢と過去の復讐心を胸に秘め、ひたむきに信念を追求している。",
+  "species_traits": "家の農家の仕事を手伝っていたので、意外と筋肉質で力もある。",
+  "treasure": "100gp\n真珠100gp相当",
+  "spell_class": "クレリック",
+  "spell_modifier": "+3",
+  "spell_dc": "13",
+  "spell_attack": "+5",
+  "spells": [
+    {
+      "level": 0,
+      "slot_num": 0,
+      "slot_spent": 0,
+      "spell_items": [
+        {
+          "checked": true,
+          "spell_name": "ワード・オヴ・レイディアンス（XGtE P171）"
+        },
+        {
+          "checked": true,
+          "spell_name": "ガイダンス"
+        },
+        {
+          "checked": true,
+          "spell_name": "ソーマタージー"
+        },
+        {
+          "checked": true,
+          "spell_name": ""
+        },
+        {
+          "checked": true,
+          "spell_name": ""
+        },
+        {
+          "checked": true,
+          "spell_name": ""
+        },
+        {
+          "checked": true,
+          "spell_name": ""
+        },
+        {
+          "checked": true,
+          "spell_name": ""
+        },
+        {
+          "checked": true,
+          "spell_name": ""
+        }
+      ]
+    },
+    {
+      "level": 1,
+      "slot_num": "3",
+      "slot_spent": "1",
+      "spell_items": [
+        {
+          "checked": true,
+          "spell_name": "サンダーウェイヴ"
+        },
+        {
+          "checked": true,
+          "spell_name": "フォッグ・クラウド"
+        },
+        {
+          "checked": false,
+          "spell_name": "キュア・ウーンズ"
+        },
+        {
+          "checked": false,
+          "spell_name": "ヒーリング・ワード"
+        },
+        {
+          "checked": false,
+          "spell_name": "ブレス"
+        },
+        {
+          "checked": false,
+          "spell_name": "ベイン"
+        },
+        {
+          "checked": false,
+          "spell_name": "ディテクト・マジック"
+        },
+        {
+          "checked": false,
+          "spell_name": ""
+        },
+        {
+          "checked": false,
+          "spell_name": ""
+        },
+        {
+          "checked": false,
+          "spell_name": ""
+        },
+        {
+          "checked": false,
+          "spell_name": ""
+        },
+        {
+          "checked": false,
+          "spell_name": ""
+        },
+        {
+          "checked": false,
+          "spell_name": ""
+        },
+        {
+          "checked": false,
+          "spell_name": ""
+        }
+      ]
+    },
+    {
+      "level": 2,
+      "slot_num": "",
+      "slot_spent": "",
+      "spell_items": [
+        {
+          "checked": false,
+          "spell_name": ""
+        },
+        {
+          "checked": false,
+          "spell_name": ""
+        },
+        {
+          "checked": false,
+          "spell_name": ""
+        },
+        {
+          "checked": false,
+          "spell_name": ""
+        },
+        {
+          "checked": false,
+          "spell_name": ""
+        },
+        {
+          "checked": false,
+          "spell_name": ""
+        },
+        {
+          "checked": false,
+          "spell_name": ""
+        },
+        {
+          "checked": false,
+          "spell_name": ""
+        },
+        {
+          "checked": false,
+          "spell_name": ""
+        },
+        {
+          "checked": false,
+          "spell_name": ""
+        },
+        {
+          "checked": false,
+          "spell_name": ""
+        },
+        {
+          "checked": false,
+          "spell_name": ""
+        },
+        {
+          "checked": false,
+          "spell_name": ""
+        }
+      ]
+    },
+    {
+      "level": 3,
+      "slot_num": "",
+      "slot_spent": "",
+      "spell_items": [
+        {
+          "checked": false,
+          "spell_name": ""
+        },
+        {
+          "checked": false,
+          "spell_name": ""
+        },
+        {
+          "checked": false,
+          "spell_name": ""
+        },
+        {
+          "checked": false,
+          "spell_name": ""
+        },
+        {
+          "checked": false,
+          "spell_name": ""
+        },
+        {
+          "checked": false,
+          "spell_name": ""
+        },
+        {
+          "checked": false,
+          "spell_name": ""
+        },
+        {
+          "checked": false,
+          "spell_name": ""
+        },
+        {
+          "checked": false,
+          "spell_name": ""
+        },
+        {
+          "checked": false,
+          "spell_name": ""
+        },
+        {
+          "checked": false,
+          "spell_name": ""
+        },
+        {
+          "checked": false,
+          "spell_name": ""
+        },
+        {
+          "checked": false,
+          "spell_name": ""
+        }
+      ]
+    },
+    {
+      "level": 4,
+      "slot_num": "",
+      "slot_spent": "",
+      "spell_items": [
+        {
+          "checked": false,
+          "spell_name": ""
+        },
+        {
+          "checked": false,
+          "spell_name": ""
+        },
+        {
+          "checked": false,
+          "spell_name": ""
+        },
+        {
+          "checked": false,
+          "spell_name": ""
+        },
+        {
+          "checked": false,
+          "spell_name": ""
+        },
+        {
+          "checked": false,
+          "spell_name": ""
+        },
+        {
+          "checked": false,
+          "spell_name": ""
+        },
+        {
+          "checked": false,
+          "spell_name": ""
+        },
+        {
+          "checked": false,
+          "spell_name": ""
+        },
+        {
+          "checked": false,
+          "spell_name": ""
+        },
+        {
+          "checked": false,
+          "spell_name": ""
+        },
+        {
+          "checked": false,
+          "spell_name": ""
+        },
+        {
+          "checked": false,
+          "spell_name": ""
+        }
+      ]
+    },
+    {
+      "level": 5,
+      "slot_num": "",
+      "slot_spent": "",
+      "spell_items": [
+        {
+          "checked": false,
+          "spell_name": ""
+        },
+        {
+          "checked": false,
+          "spell_name": ""
+        },
+        {
+          "checked": false,
+          "spell_name": ""
+        },
+        {
+          "checked": false,
+          "spell_name": ""
+        },
+        {
+          "checked": false,
+          "spell_name": ""
+        },
+        {
+          "checked": false,
+          "spell_name": ""
+        },
+        {
+          "checked": false,
+          "spell_name": ""
+        },
+        {
+          "checked": false,
+          "spell_name": ""
+        },
+        {
+          "checked": false,
+          "spell_name": ""
+        },
+        {
+          "checked": false,
+          "spell_name": ""
+        }
+      ]
+    },
+    {
+      "level": 6,
+      "slot_num": "",
+      "slot_spent": "",
+      "spell_items": [
+        {
+          "checked": false,
+          "spell_name": ""
+        },
+        {
+          "checked": false,
+          "spell_name": ""
+        },
+        {
+          "checked": false,
+          "spell_name": ""
+        },
+        {
+          "checked": false,
+          "spell_name": ""
+        },
+        {
+          "checked": false,
+          "spell_name": ""
+        },
+        {
+          "checked": false,
+          "spell_name": ""
+        },
+        {
+          "checked": false,
+          "spell_name": ""
+        },
+        {
+          "checked": false,
+          "spell_name": ""
+        },
+        {
+          "checked": false,
+          "spell_name": ""
+        }
+      ]
+    },
+    {
+      "level": 7,
+      "slot_num": "",
+      "slot_spent": "",
+      "spell_items": [
+        {
+          "checked": false,
+          "spell_name": ""
+        },
+        {
+          "checked": false,
+          "spell_name": ""
+        },
+        {
+          "checked": false,
+          "spell_name": ""
+        },
+        {
+          "checked": false,
+          "spell_name": ""
+        },
+        {
+          "checked": false,
+          "spell_name": ""
+        },
+        {
+          "checked": false,
+          "spell_name": ""
+        },
+        {
+          "checked": false,
+          "spell_name": ""
+        },
+        {
+          "checked": false,
+          "spell_name": ""
+        },
+        {
+          "checked": false,
+          "spell_name": ""
+        }
+      ]
+    },
+    {
+      "level": 8,
+      "slot_num": "",
+      "slot_spent": "",
+      "spell_items": [
+        {
+          "checked": false,
+          "spell_name": ""
+        },
+        {
+          "checked": false,
+          "spell_name": ""
+        },
+        {
+          "checked": false,
+          "spell_name": ""
+        },
+        {
+          "checked": false,
+          "spell_name": ""
+        },
+        {
+          "checked": false,
+          "spell_name": ""
+        },
+        {
+          "checked": false,
+          "spell_name": ""
+        },
+        {
+          "checked": false,
+          "spell_name": ""
+        },
+        {
+          "checked": false,
+          "spell_name": ""
+        }
+      ]
+    },
+    {
+      "level": 9,
+      "slot_num": "",
+      "slot_spent": "",
+      "spell_items": [
+        {
+          "checked": false,
+          "spell_name": ""
+        },
+        {
+          "checked": false,
+          "spell_name": ""
+        },
+        {
+          "checked": false,
+          "spell_name": ""
+        },
+        {
+          "checked": false,
+          "spell_name": ""
+        },
+        {
+          "checked": false,
+          "spell_name": ""
+        },
+        {
+          "checked": false,
+          "spell_name": ""
+        },
+        {
+          "checked": false,
+          "spell_name": ""
+        },
+        {
+          "checked": false,
+          "spell_name": ""
+        }
+      ]
+    }
+  ],
+  "memos": {
+    "memo1": "",
+    "memo2": "",
+    "memo3": ""
+  }
+}

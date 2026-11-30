@@ -5,6 +5,7 @@ import Sheet2 from './Sheet2/Sheet2'
 import Sheet3 from './Sheet3/Sheet3'
 import Sheet4 from './Sheet4/Sheet4'
 import axios from 'axios';
+import { convertExternalToAppFormat } from './importCharacter';
 
 function App() {
 
@@ -369,9 +370,15 @@ function App() {
       const reader = new FileReader();
       reader.readAsText(file);
       reader.onload = () => {
-        const data = JSON.parse(reader.result);
-        setData(data);
+        try {
+          setData(convertExternalToAppFormat(JSON.parse(reader.result)));
+        } catch (error) {
+          console.error('Import error:', error);
+          window.alert("JSONの読み込みに失敗しました: " + error.message);
+        }
       }
+      reader.onerror = () => window.alert("ファイルの読み込みに失敗しました。");
+      e.target.value = "";
     }
   }
 
