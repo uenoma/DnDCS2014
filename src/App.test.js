@@ -1,8 +1,134 @@
-import { render, screen } from '@testing-library/react';
+import { fireEvent, render, waitFor } from '@testing-library/react';
 import App from './App';
+import { convertExternalToAppFormat } from './importCharacter';
 
-test('renders learn react link', () => {
-  render(<App />);
-  const linkElement = screen.getByText(/learn react/i);
-  expect(linkElement).toBeInTheDocument();
+jest.mock('axios', () => ({ get: jest.fn(), post: jest.fn() }));
+
+const source = {
+  name: 'Test', level: 2, xp: 556, species_id: 1,
+  species: { name: 'Human', speed: [{ speed_type: 'walk', distance: { value: 30, unit: 'feet' } }] },
+  background: { name: 'Acolyte' },
+  abilities: { strength: 16, dexterity: 9, constitution: 12, intelligence: 10, wisdom: 16, charisma: 10 },
+  saving_throws: { wisdom: { proficient: true }, charisma: { proficient: true } },
+  skills: Object.fromEntries(['history', 'insight', 'perception', 'persuasion', 'religion']
+    .map(skill => [skill, { proficiency: true }])),
+  proficiency_bonus: 2, hp_current: 15, hp_max: 13, hp_temp: 0,
+  money: { gp: 46 }, bio: {}, image: { id: 1, name: 'portrait.png' },
+  class_links: [{ class_id: 1, level: 2, class_: { name: 'Cleric', hit_die: 'd8', spellcasting: { ability: 'Wisdom' } } }],
+  item_links: [{ equipped: true, item: { name: 'Chain Mail', armor_category: 'heavy', ac: { value: 16, max_dex_bonus: 0 } } }],
+  item_modifiers: [{ equipped: true, modifiers: [{ others: ['ac'], relative_value: '2' }] }],
+  item_actions: [
+    { equipped: true, action: { name: 'Handaxe', rolls: [{ roll_type: 'to_hit', formula: '1d20 + #str + #pb' }] } },
+    { equipped: true, action: { name: 'Warhammer', rolls: [
+      { roll_type: 'to_hit', formula: '1d20 + #str + #pb' },
+      { roll_type: 'damage', formula: '(1d8+#str)[bludgeoning]' },
+    ] } },
+  ],
+  spell_links: [
+    { spell: { name: 'Guidance', level: 0 }, known: true },
+    { spell: { name: 'Cure Wounds', level: 1 }, known: true, prepared: true },
+    { spell: { name: 'Thunderwave', level: 1 }, known: true, prepared: false },
+  ],
+  resource_links: [{ resource: { name: 'Level 1 Spell Slots' }, evaluated_max: 3, remaining: 0 }],
+};
+const native = {
+  ...convertExternalToAppFormat(source),
+  player_name: 'Player', xp: '926', appearance: { value: '', image_url: 'https://example.com/portrait.png' },
+};
+
+test('converts external data into the sheet format using source values', () => {
+  const data = convertExternalToAppFormat(source);
+  expect(data.name).toBe(native.name);
+  expect(data.stats).toEqual(native.stats);
+  expect(data.saving_throws.wisdom_save).toBe('5');
+  expect(data.saving_throws.dexterity_save).toBe('-1');
+  expect(data.skills.insight).toBe('5');
+  expect(data.skills.acrobatics).toBe('-1');
+  expect(data.passive_perception).toBe('15');
+  expect(data.armor_class.value).toBe('18');
+  expect(data.hp).toMatchObject({ value: '15', max: '13', temp: '0' });
+  expect(data.xp).toBe('556');
+  expect(data.background.type).toBe('Acolyte');
+  expect(data.coins.gp).toBe('46');
+  expect(data.actions).toEqual(expect.arrayContaining([
+    expect.objectContaining({ name: 'Warhammer', attack_bonus: '+5', damage_dice: '(1d8+3)[bludgeoning]' }),
+  ]));
+  expect(data.spell_modifier).toBe('+3');
+  expect(data.spell_dc).toBe('13');
+  expect(data.spell_attack).toBe('+5');
+  expect(data.spells.map(level => level.spell_items.length)).toEqual([9, 14, 13, 13, 13, 10, 9, 9, 8, 8]);
+  expect(data.spells[1]).toMatchObject({ slot_num: '3', slot_spent: '3' });
+  expect(data.spells[1].spell_items).toEqual(expect.arrayContaining([
+    { checked: true, spell_name: 'Cure Wounds' },
+    { checked: false, spell_name: 'Thunderwave' },
+  ]));
+  expect(data.appearance.image_url).toBe('');
+});
+
+test('preserves native data and handles empty spells, expertise and zero values', () => {
+  expect(convertExternalToAppFormat(native)).toBe(native);
+  const data = convertExternalToAppFormat({
+    ...source, spell_links: [], resource_links: [], ac_override: 0,
+    skills: { perception: { expertise: true, bonus: 1 }, history: { half_proficient: true } },
+    bio: { ideals: 'ideal' },
+  });
+  expect(data.armor_class.value).toBe('0');
+  expect(data.skills.perception).toBe('8');
+  expect(data.skills.history).toBe('1');
+  expect(data.background.details).toEqual(['', 'ideal', '', '']);
+  expect(data.spells[0].spell_items).toHaveLength(9);
+  expect(data.spells[1].slot_num).toBe('');
+});
+
+test('rejects invalid external data and too many spells', () => {
+  expect(() => convertExternalToAppFormat({ species_id: 1 })).toThrow();
+  const spell = source.spell_links.find(link => link.spell.level === 0);
+  expect(() => convertExternalToAppFormat({ ...source, spell_links: Array(10).fill(spell) })).toThrow('枠数');
+});
+
+test('imports both formats, clears old fields, and exports the external data', async () => {
+  const { container } = render(<App />);
+  const input = container.querySelector('input[type="file"]');
+  const upload = data => fireEvent.change(input, {
+    target: { files: [new File([JSON.stringify(data)], 'character.json', { type: 'application/json' })] },
+  });
+  upload(native);
+  await waitFor(() => expect(document.getElementById('BasicInfoPlayerName').value).toBe('Player'));
+  upload(source);
+  await waitFor(() => expect(document.getElementById('BasicInfoXP').value).toBe('556'));
+  expect(document.getElementById('BasicInfoPlayerName').value).toBe('');
+  expect(document.getElementById('ImageUrl').value).toBe('');
+  expect(document.getElementById('ArmorClassValue').value).toBe('18');
+  expect(document.getElementById('spell_name1_0').value).toBe('Cure Wounds');
+
+  const createObjectURL = jest.fn(() => 'blob:test');
+  const revokeObjectURL = jest.fn();
+  URL.createObjectURL = createObjectURL;
+  URL.revokeObjectURL = revokeObjectURL;
+  const click = jest.spyOn(HTMLAnchorElement.prototype, 'click').mockImplementation(() => {});
+  const BlobClass = window.Blob;
+  const blob = jest.spyOn(window, 'Blob').mockImplementation((parts, options) => new BlobClass(parts, options));
+  fireEvent.click(Array.from(container.querySelectorAll('button')).find(button => button.textContent === 'JSON出力'));
+  expect(createObjectURL).toHaveBeenCalledTimes(1);
+  const exported = JSON.parse(blob.mock.calls[0][0][0]);
+  expect(exported.xp).toBe('556');
+  expect(exported.spells[1].spell_items).toHaveLength(14);
+  expect(exported.actions[1].attack_bonus).toBe('+5');
+  blob.mockRestore();
+  click.mockRestore();
+});
+
+test('reports invalid JSON without replacing the current character', async () => {
+  const alert = jest.spyOn(window, 'alert').mockImplementation(() => {});
+  const error = jest.spyOn(console, 'error').mockImplementation(() => {});
+  const { container } = render(<App />);
+  const input = container.querySelector('input[type="file"]');
+  document.getElementById('Sheet1Name').value = 'Existing';
+  fireEvent.change(input, {
+    target: { files: [new File(['{'], 'invalid.json', { type: 'application/json' })] },
+  });
+  await waitFor(() => expect(alert).toHaveBeenCalledWith(expect.stringContaining('読み込みに失敗')));
+  expect(document.getElementById('Sheet1Name').value).toBe('Existing');
+  alert.mockRestore();
+  error.mockRestore();
 });
