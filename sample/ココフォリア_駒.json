@@ -1,0 +1,66 @@
+{
+    "kind": "character",
+    "data": {
+        "name": "ナンシー幕張",
+        "initiative": 45,
+        "externalUrl": "https://iachara.com/view/4361850",
+        "iconUrl": "",
+        "commands": "1d100<={SAN} 【正気度ロール】\nCC<=75 【アイデア】\nCC<={幸運} 【幸運】\nCC<=70 【知識】\nCC<=35 【目星】\nCC<=20 【聞き耳】\nCC<=70 【図書館】\nCC<=22 【回避】\nCC<=95 【近接戦闘】\nCC<=40 【射撃】\nCC<=60 【応急手当】\nCC<=41 【鍵開け】\nCC<=70 【隠密】\nCC<=15 【変装】\nCC<=30 【信用】\nCC<=35 【魅惑】\nCC<=51 【言語（英語）】\nCC<=35 【経理】\n1d3+1D4 【ダメージ判定】\n1d4+1D4 【ダメージ判定】\n1d6+1D4 【ダメージ判定】\nCC<={STR}　【STR】\nCC<={CON}　【CON】\nCC<={POW}　【POW】\nCC<={DEX}　【DEX】\nCC<={APP}　【APP】\nCC<={SIZ}　【SIZ】\nCC<={INT}　【INT】\nCC<={EDU}　【EDU】\n",
+        "status": [
+            {
+                "label": "HP",
+                "value": 10,
+                "max": 10
+            },
+            {
+                "label": "MP",
+                "value": 10,
+                "max": 10
+            },
+            {
+                "label": "SAN",
+                "value": 50,
+                "max": 50
+            },
+            {
+                "label": "幸運",
+                "value": 80,
+                "max": 80
+            }
+        ],
+        "params": [
+            {
+                "label": "STR",
+                "value": "75"
+            },
+            {
+                "label": "CON",
+                "value": "35"
+            },
+            {
+                "label": "POW",
+                "value": "50"
+            },
+            {
+                "label": "DEX",
+                "value": "45"
+            },
+            {
+                "label": "APP",
+                "value": "80"
+            },
+            {
+                "label": "SIZ",
+                "value": "65"
+            },
+            {
+                "label": "INT",
+                "value": "75"
+            },
+            {
+                "label": "EDU",
+                "value": "70"
+            }
+        ]
+    }
+}

@@ -1,0 +1,57 @@
+{
+    "kind": "character",
+    "data": {
+        "name": "ナンシー幕張",
+        "initiative": -1,
+        "externalUrl": "https://uenoma.sakura.ne.jp/dndcs2014/",
+        "iconUrl": "https://cdn.discordapp.com/attachments/1273638063007989874/1341731484154728529/258c5dfd92388c16.png?ex=67b71051&is=67b5bed1&hm=e10b54592beca7805074662ccf62a1f888d45d196ccef9e086b529ee4172f083&",
+        "commands": "",
+        "status": [
+            {
+                "label": "HP",
+                "value": 10,
+                "max": 10
+            },
+            {
+                "label": "TEMP",
+                "value": 10,
+                "max": 10
+            },
+            {
+                "label": "移動速度",
+                "value": "50"
+            },
+            {
+                "label": "インスピ",
+                "value": 1,
+                "max": 1
+            }
+        ],
+        "params": [
+            {
+                "label": "STR",
+                "value": "75"
+            },
+            {
+                "label": "DEX",
+                "value": "35"
+            },
+            {
+                "label": "CON",
+                "value": "50"
+            },
+            {
+                "label": "INT",
+                "value": "45"
+            },
+            {
+                "label": "WIZ",
+                "value": "80"
+            },
+            {
+                "label": "CHA",
+                "value": "65"
+            }
+        ]
+    }
+}

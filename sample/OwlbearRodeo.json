@@ -1,0 +1,632 @@
+{
+  "items": {
+    "shared": {
+      "3865367c-3b6c-4064-870a-05b70de0d9b1": {
+        "type": "IMAGE",
+        "id": "3865367c-3b6c-4064-870a-05b70de0d9b1",
+        "name": "サリーチェ",
+        "position": {
+          "x": 4167.452566964286,
+          "y": 2451.4470880681815
+        },
+        "rotation": 0,
+        "scale": {
+          "x": 1,
+          "y": 1
+        },
+        "visible": true,
+        "locked": false,
+        "createdUserId": "80ce083d-f5ba-48d3-9803-ffd5204a45e8",
+        "zIndex": 1739023368219,
+        "lastModified": "2025-02-17T02:54:54.681Z",
+        "lastModifiedUserId": "62051dfb-8b32-459e-aa7d-e62c67f13722",
+        "metadata": {
+          "com.bitperfect-software.hp-tracker/data": {
+            "hp": 25,
+            "maxHp": 25,
+            "armorClass": 13,
+            "hpTrackerActive": true,
+            "hpOnMap": true,
+            "acOnMap": true,
+            "hpBar": true,
+            "initiative": 12,
+            "sheet": "サリーチェ-uenoma",
+            "stats": {
+              "initiativeBonus": 2,
+              "initial": true,
+              "limits": [
+                {
+                  "id": "声援ダイス",
+                  "max": 4,
+                  "used": 0,
+                  "resets": [
+                    "Long Rest"
+                  ]
+                },
+                {
+                  "id": "声援ダイス",
+                  "max": 4,
+                  "used": 0,
+                  "resets": [
+                    "Long Rest"
+                  ]
+                },
+                {
+                  "id": "Spellslot 2",
+                  "max": 3,
+                  "used": 0,
+                  "resets": [
+                    "Long Rest"
+                  ]
+                },
+                {
+                  "id": "Spellslot 1",
+                  "max": 4,
+                  "used": 0,
+                  "resets": [
+                    "Long Rest"
+                  ]
+                },
+                {
+                  "id": "Hit Dice",
+                  "max": 1,
+                  "used": 0,
+                  "resets": [
+                    "Long Rest"
+                  ]
+                }
+              ]
+            },
+            "playerMap": {
+              "hp": true,
+              "ac": true
+            },
+            "ruleset": "e5",
+            "equipment": {
+              "equipped": [],
+              "attuned": []
+            },
+            "index": 5,
+            "playerList": true,
+            "isCurrent": false
+          }
+        },
+        "image": {
+          "width": 599,
+          "height": 599,
+          "mime": "image/png",
+          "url": "https://images.owlbear.rodeo/62051dfb-8b32-459e-aa7d-e62c67f13722/items/46775e2e-6d19-479e-bb80-b902afba1aad.png"
+        },
+        "grid": {
+          "dpi": 599,
+          "offset": {
+            "x": 299.5,
+            "y": 299.5
+          }
+        },
+        "text": {
+          "richText": [
+            {
+              "type": "paragraph",
+              "children": [
+                {
+                  "text": ""
+                }
+              ]
+            }
+          ],
+          "plainText": "",
+          "style": {
+            "padding": 8,
+            "fontFamily": "Roboto",
+            "fontSize": 24,
+            "fontWeight": 400,
+            "textAlign": "CENTER",
+            "textAlignVertical": "BOTTOM",
+            "fillColor": "#ffffff",
+            "fillOpacity": 1,
+            "strokeColor": "#ffffff",
+            "strokeOpacity": 1,
+            "strokeWidth": 0,
+            "lineHeight": 1.5
+          },
+          "type": "PLAIN",
+          "width": "AUTO",
+          "height": "AUTO"
+        },
+        "textItemType": "LABEL",
+        "layer": "CHARACTER"
+      },
+      "f61765ab-4eb9-4c5f-a34b-9cfcab48e753": {
+        "createdUserId": "62051dfb-8b32-459e-aa7d-e62c67f13722",
+        "id": "f61765ab-4eb9-4c5f-a34b-9cfcab48e753",
+        "name": "Shape",
+        "zIndex": 1739023368220,
+        "lastModified": "2025-02-17T02:54:54.681Z",
+        "lastModifiedUserId": "62051dfb-8b32-459e-aa7d-e62c67f13722",
+        "locked": true,
+        "metadata": {
+          "com.bitperfect-software.hp-tracker/text": {
+            "isHpText": true,
+            "attachmentType": "BAR"
+          }
+        },
+        "position": {
+          "x": 4092.4525669642862,
+          "y": 2495.4470880681815
+        },
+        "rotation": 0,
+        "scale": {
+          "x": 1,
+          "y": 1
+        },
+        "type": "SHAPE",
+        "visible": true,
+        "layer": "CHARACTER",
+        "attachedTo": "3865367c-3b6c-4064-870a-05b70de0d9b1",
+        "disableHit": true,
+        "disableAttachmentBehavior": [
+          "ROTATION"
+        ],
+        "width": 150,
+        "height": 31,
+        "shapeType": "RECTANGLE",
+        "style": {
+          "fillColor": "black",
+          "fillOpacity": 0.5,
+          "strokeColor": "black",
+          "strokeOpacity": 0,
+          "strokeWidth": 5,
+          "strokeDash": []
+        }
+      },
+      "1d22697a-a502-4d94-95ed-f77a04aaf0bd": {
+        "createdUserId": "62051dfb-8b32-459e-aa7d-e62c67f13722",
+        "id": "1d22697a-a502-4d94-95ed-f77a04aaf0bd",
+        "name": "hp",
+        "zIndex": 1739023368222,
+        "lastModified": "2025-02-17T02:54:54.681Z",
+        "lastModifiedUserId": "62051dfb-8b32-459e-aa7d-e62c67f13722",
+        "locked": true,
+        "metadata": {
+          "com.bitperfect-software.hp-tracker/text": {
+            "isHpText": true,
+            "attachmentType": "BAR"
+          }
+        },
+        "position": {
+          "x": 4094.4525669642862,
+          "y": 2497.4470880681815
+        },
+        "rotation": 0,
+        "scale": {
+          "x": 1,
+          "y": 1
+        },
+        "type": "SHAPE",
+        "visible": true,
+        "layer": "CHARACTER",
+        "attachedTo": "3865367c-3b6c-4064-870a-05b70de0d9b1",
+        "disableHit": true,
+        "disableAttachmentBehavior": [
+          "ROTATION"
+        ],
+        "width": 146,
+        "height": 27,
+        "shapeType": "RECTANGLE",
+        "style": {
+          "fillColor": "red",
+          "fillOpacity": 0.5,
+          "strokeColor": "white",
+          "strokeOpacity": 0,
+          "strokeWidth": 0,
+          "strokeDash": []
+        }
+      },
+      "60515716-c696-418d-97ad-5b29750cbc29": {
+        "createdUserId": "62051dfb-8b32-459e-aa7d-e62c67f13722",
+        "id": "60515716-c696-418d-97ad-5b29750cbc29",
+        "name": "temp-hp",
+        "zIndex": 1739023368224,
+        "lastModified": "2025-02-17T02:54:54.681Z",
+        "lastModifiedUserId": "62051dfb-8b32-459e-aa7d-e62c67f13722",
+        "locked": true,
+        "metadata": {
+          "com.bitperfect-software.hp-tracker/text": {
+            "isHpText": true,
+            "attachmentType": "BAR"
+          }
+        },
+        "position": {
+          "x": 4094.4525669642862,
+          "y": 2497.4470880681815
+        },
+        "rotation": 0,
+        "scale": {
+          "x": 1,
+          "y": 1
+        },
+        "type": "SHAPE",
+        "visible": true,
+        "layer": "CHARACTER",
+        "attachedTo": "3865367c-3b6c-4064-870a-05b70de0d9b1",
+        "disableHit": true,
+        "disableAttachmentBehavior": [
+          "ROTATION"
+        ],
+        "width": 0,
+        "height": 27,
+        "shapeType": "RECTANGLE",
+        "style": {
+          "fillColor": "black",
+          "fillOpacity": 0.8,
+          "strokeColor": "white",
+          "strokeOpacity": 0,
+          "strokeWidth": 0,
+          "strokeDash": []
+        }
+      },
+      "a3f5a9ac-a1e0-4bf8-8d6d-c82f9aa34958": {
+        "createdUserId": "62051dfb-8b32-459e-aa7d-e62c67f13722",
+        "id": "a3f5a9ac-a1e0-4bf8-8d6d-c82f9aa34958",
+        "name": "hp-text",
+        "zIndex": 1739023368225,
+        "lastModified": "2025-02-17T02:54:54.681Z",
+        "lastModifiedUserId": "62051dfb-8b32-459e-aa7d-e62c67f13722",
+        "locked": true,
+        "metadata": {
+          "com.bitperfect-software.hp-tracker/text": {
+            "isHpText": true,
+            "attachmentType": "HP"
+          }
+        },
+        "position": {
+          "x": 4042.4525669642862,
+          "y": 2495.4470880681815
+        },
+        "rotation": 0,
+        "scale": {
+          "x": 1,
+          "y": 1
+        },
+        "type": "TEXT",
+        "visible": true,
+        "layer": "CHARACTER",
+        "attachedTo": "3865367c-3b6c-4064-870a-05b70de0d9b1",
+        "disableHit": true,
+        "disableAttachmentBehavior": [
+          "ROTATION",
+          "VISIBLE"
+        ],
+        "text": {
+          "richText": [
+            {
+              "type": "paragraph",
+              "children": [
+                {
+                  "text": ""
+                }
+              ]
+            }
+          ],
+          "plainText": "25/25",
+          "style": {
+            "padding": 0,
+            "fontFamily": "Roboto",
+            "fontSize": 31,
+            "fontWeight": 600,
+            "textAlign": "CENTER",
+            "textAlignVertical": "BOTTOM",
+            "fillColor": "white",
+            "fillOpacity": 1,
+            "strokeColor": "black",
+            "strokeOpacity": 1,
+            "strokeWidth": 2,
+            "lineHeight": 1
+          },
+          "type": "PLAIN",
+          "width": 250,
+          "height": 31
+        }
+      },
+      "75d51814-a0d0-4018-bc02-22c61675f6a3": {
+        "createdUserId": "62051dfb-8b32-459e-aa7d-e62c67f13722",
+        "id": "75d51814-a0d0-4018-bc02-22c61675f6a3",
+        "name": "Curve",
+        "zIndex": 1739023368221,
+        "lastModified": "2025-02-17T02:54:54.681Z",
+        "lastModifiedUserId": "62051dfb-8b32-459e-aa7d-e62c67f13722",
+        "locked": true,
+        "metadata": {
+          "com.bitperfect-software.hp-tracker/text": {
+            "isHpText": true,
+            "attachmentType": "AC"
+          }
+        },
+        "position": {
+          "x": 4217.452566964286,
+          "y": 2430.2296967638335
+        },
+        "rotation": 0,
+        "scale": {
+          "x": 1,
+          "y": 1
+        },
+        "type": "CURVE",
+        "visible": true,
+        "layer": "CHARACTER",
+        "disableAttachmentBehavior": [
+          "VISIBLE",
+          "ROTATION"
+        ],
+        "disableHit": true,
+        "attachedTo": "3865367c-3b6c-4064-870a-05b70de0d9b1",
+        "points": [
+          {
+            "x": 0,
+            "y": 0
+          },
+          {
+            "x": 25,
+            "y": 16.304347826086957
+          },
+          {
+            "x": 50,
+            "y": 0
+          },
+          {
+            "x": 50,
+            "y": 43.47826086956522
+          },
+          {
+            "x": 25,
+            "y": 65.21739130434783
+          },
+          {
+            "x": 0,
+            "y": 43.47826086956522
+          },
+          {
+            "x": 0,
+            "y": 0
+          }
+        ],
+        "style": {
+          "fillColor": "grey",
+          "fillOpacity": 1,
+          "strokeColor": "black",
+          "strokeOpacity": 1,
+          "strokeWidth": 2,
+          "strokeDash": [],
+          "tension": 0.1
+        }
+      },
+      "46f4f09e-b3c1-474b-89cf-094dd281a846": {
+        "createdUserId": "62051dfb-8b32-459e-aa7d-e62c67f13722",
+        "id": "46f4f09e-b3c1-474b-89cf-094dd281a846",
+        "name": "Text",
+        "zIndex": 1739023368223,
+        "lastModified": "2025-02-17T02:54:54.681Z",
+        "lastModifiedUserId": "62051dfb-8b32-459e-aa7d-e62c67f13722",
+        "locked": true,
+        "metadata": {
+          "com.bitperfect-software.hp-tracker/text": {
+            "isHPText": true,
+            "attachmentType": "AC"
+          }
+        },
+        "position": {
+          "x": 4217.452566964286,
+          "y": 2440.0123054594856
+        },
+        "rotation": 0,
+        "scale": {
+          "x": 1,
+          "y": 1
+        },
+        "type": "TEXT",
+        "visible": true,
+        "layer": "CHARACTER",
+        "attachedTo": "75d51814-a0d0-4018-bc02-22c61675f6a3",
+        "disableHit": true,
+        "text": {
+          "richText": [
+            {
+              "type": "paragraph",
+              "children": [
+                {
+                  "text": ""
+                }
+              ]
+            }
+          ],
+          "plainText": "13",
+          "style": {
+            "padding": 0,
+            "fontFamily": "Roboto",
+            "fontSize": 25,
+            "fontWeight": 600,
+            "textAlign": "CENTER",
+            "textAlignVertical": "MIDDLE",
+            "fillColor": "white",
+            "fillOpacity": 1,
+            "strokeColor": "black",
+            "strokeOpacity": 1,
+            "strokeWidth": 2,
+            "lineHeight": 1.5
+          },
+          "type": "PLAIN",
+          "width": 50,
+          "height": 52.173913043478265
+        }
+      },
+      "330fde8c-e751-48a5-8676-673329059510": {
+        "createdUserId": "62051dfb-8b32-459e-aa7d-e62c67f13722",
+        "id": "330fde8c-e751-48a5-8676-673329059510",
+        "name": "👑インスピ",
+        "zIndex": 1739023368218,
+        "lastModified": "2025-02-17T02:54:54.681Z",
+        "lastModifiedUserId": "62051dfb-8b32-459e-aa7d-e62c67f13722",
+        "locked": false,
+        "metadata": {
+          "com.battle-system.mark/place": 0,
+          "com.battle-system.mark/comboid": "8a00c10a-58f3-0040-b000-0000000000003a00f6518545544cf000000000000000",
+          "com.battle-system.mark/direction": 601
+        },
+        "position": {
+          "x": 4079.9525669642862,
+          "y": 2322.0070856267753
+        },
+        "rotation": 0,
+        "scale": {
+          "x": 1,
+          "y": 1
+        },
+        "type": "PATH",
+        "visible": true,
+        "layer": "DRAWING",
+        "attachedTo": "3865367c-3b6c-4064-870a-05b70de0d9b1",
+        "disableAttachmentBehavior": [
+          "ROTATION",
+          "SCALE"
+        ],
+        "commands": [
+          [
+            0,
+            18,
+            0
+          ],
+          [
+            2,
+            -10,
+            0,
+            -10,
+            28
+          ],
+          [
+            2,
+            -10,
+            56,
+            18,
+            56
+          ],
+          [
+            1,
+            81.5,
+            56
+          ],
+          [
+            1,
+            91.5,
+            66
+          ],
+          [
+            1,
+            101.5,
+            56
+          ],
+          [
+            1,
+            165,
+            56
+          ],
+          [
+            2,
+            193,
+            56,
+            193,
+            28
+          ],
+          [
+            2,
+            193,
+            0,
+            165,
+            0
+          ],
+          [
+            5
+          ]
+        ],
+        "fillRule": "nonzero",
+        "style": {
+          "fillColor": "#242424",
+          "fillOpacity": 0.85,
+          "strokeColor": "#ff7433",
+          "strokeOpacity": 1,
+          "strokeWidth": 4,
+          "strokeDash": []
+        }
+      },
+      "4cbb2fc7-f0f7-4e64-bced-6c7f0cfd3ee0": {
+        "createdUserId": "62051dfb-8b32-459e-aa7d-e62c67f13722",
+        "id": "4cbb2fc7-f0f7-4e64-bced-6c7f0cfd3ee0",
+        "name": "Text",
+        "zIndex": 1739023368217,
+        "lastModified": "2025-02-17T02:54:54.681Z",
+        "lastModifiedUserId": "62051dfb-8b32-459e-aa7d-e62c67f13722",
+        "locked": true,
+        "metadata": {
+          "com.battle-system.mark/place": 0,
+          "com.battle-system.mark/comboid": "8a00c10a-58f3-0040-b000-0000000000003a00f6518545544cf000000000000000",
+          "com.battle-system.mark/direction": 601
+        },
+        "position": {
+          "x": 4079.9525669642862,
+          "y": 2322.0070856267753
+        },
+        "rotation": 0,
+        "scale": {
+          "x": 1,
+          "y": 1
+        },
+        "type": "TEXT",
+        "visible": true,
+        "layer": "TEXT",
+        "text": {
+          "richText": [
+            {
+              "type": "paragraph",
+              "children": [
+                {
+                  "text": ""
+                }
+              ]
+            }
+          ],
+          "plainText": "👑インスピ",
+          "style": {
+            "padding": 0,
+            "fontFamily": "Roboto",
+            "fontSize": 35,
+            "fontWeight": 600,
+            "textAlign": "CENTER",
+            "textAlignVertical": "TOP",
+            "fillColor": "#ffffff",
+            "fillOpacity": 0.85,
+            "strokeColor": "black",
+            "strokeOpacity": 1,
+            "strokeWidth": 1.75,
+            "lineHeight": 1.5
+          },
+          "type": "PLAIN",
+          "width": "AUTO",
+          "height": "AUTO"
+        },
+        "attachedTo": "330fde8c-e751-48a5-8676-673329059510",
+        "disableHit": true
+      }
+    },
+    "local": {}
+  },
+  "bounds": {
+    "min": {
+      "x": 4092.4525669642862,
+      "y": 2376.4470880681815
+    },
+    "max": {
+      "x": 4242.452566964286,
+      "y": 2526.4470880681815
+    }
+  }
+}

@@ -11,6 +11,8 @@
 # production
 /build
 
+/samples
+
 # misc
 .DS_Store
 .env.local
