@@ -37,6 +37,7 @@ const beyondApiResponse = {
     name: 'Lander',
     username: 'Player',
     currentXp: 926,
+    alignmentId: 1,
     stats: [15, 9, 12, 10, 15, 10].map((value, index) => ({ id: index + 1, value })),
     bonusStats: [],
     overrideStats: [],
@@ -130,7 +131,7 @@ test('converts external data into the sheet format using source values', () => {
   expect(data.skills.acrobatics).toBe('-1');
   expect(data.passive_perception).toBe('15');
   expect(data.armor_class.value).toBe('18');
-  expect(data.hp).toMatchObject({ value: '15', max: '13', temp: '0' });
+  expect(data.hp).toMatchObject({ value: '15', max: '15', temp: '0' });
   expect(data.xp).toBe('556');
   expect(data.background.type).toBe('Acolyte');
   expect(data.coins.gp).toBe('46');
@@ -178,6 +179,7 @@ test('converts a D&D Beyond API response into the sheet format', () => {
   expect(data).toMatchObject({
     name: 'Lander',
     level: 'Cleric Lv2',
+    alignment: 'Lawful Good',
     player_name: 'Player',
     species: 'Variant Human',
     xp: '926',
@@ -187,7 +189,7 @@ test('converts a D&D Beyond API response into the sheet format', () => {
     skills: { history: '2', insight: '5', perception: '5' },
     armor_class: { value: '18' },
     speed: { walk: '30ft' },
-    hp: { value: '14', max: '15' },
+    hp: { value: '14', max: '17' },
     background: { type: 'Acolyte' },
     coins: { gp: '46' },
     spell_class: 'Cleric',
@@ -210,6 +212,8 @@ test('converts a D&D Beyond API response into the sheet format', () => {
     ]),
   });
   expect(data.spells[2].slot_num).toBe('');
+  expect(data.hp.max).toBe('17');
+  expect(data.hp.value).toBe('14');
   expect(data.class_features[0]).toContain('Divine Domain');
   expect(data.class_features[0]).toContain('Tempest feature.');
   expect(data.class_features[0]).toContain('Extra effect & use.');

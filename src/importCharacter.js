@@ -7,6 +7,8 @@ const skillAbilities = {
   sleight_of_hand: 'dexterity', stealth: 'dexterity', survival: 'wisdom',
 };
 const spellCounts = [9, 14, 13, 13, 13, 10, 9, 9, 8, 8];
+const conModifier = score => Math.floor((Number(score ?? 10) - 10) / 2);
+const levelConBonus = (level, score) => (Number(level ?? 0) * conModifier(score));
 const text = value => value == null ? '' : String(value);
 const signed = value => value >= 0 ? `+${value}` : String(value);
 const plainText = value => text(value)
@@ -39,6 +41,12 @@ const abilityIds = {
 const abilityShortNames = {
   strength: 'str', dexterity: 'dex', constitution: 'con',
   intelligence: 'int', wisdom: 'wis', charisma: 'cha',
+};
+const alignmentNames = {
+  1: 'Lawful Good', 2: 'Neutral Good', 3: 'Chaotic Good',
+  4: 'Lawful Neutral', 5: 'True Neutral', 6: 'Chaotic Neutral',
+  7: 'Lawful Evil', 8: 'Neutral Evil', 9: 'Chaotic Evil',
+  10: 'Unaligned',
 };
 function convertDndBeyondCharacter(source) {
   const classes = source.classes;
@@ -186,13 +194,18 @@ function convertDndBeyondCharacter(source) {
       item: { name: modifier.friendlySubtypeName || modifier.subType },
     }));
   const walk = source.race?.weightSpeeds?.normal?.walk;
-  const maxHp = source.overrideHitPoints ?? (source.baseHitPoints ?? 0) +
-    (source.bonusHitPoints ?? 0);
+  const levelTotal = classes.reduce((total, link) => total + (link.level ?? 0), 0);
+  const constitutionScore = Number(source.abilities?.constitution ?? source.stats?.find(stat => stat.id === 3)?.value ?? 10);
+  const baseMaxHp = source.overrideHitPoints ?? (source.baseHitPoints ?? 0) + (source.bonusHitPoints ?? 0);
+  const currentHp = Number(source.currentHitPoints ?? Math.max(0, (baseMaxHp ?? 0) - (source.removedHitPoints ?? 0)));
   const hitDiceRemaining = Object.fromEntries(classes.map(link => [link.id, {
     remaining: Math.max(0, link.level - (link.hitDiceUsed ?? 0)),
   }]));
   const deathSaves = source.deathSaves ?? {};
   const saveCount = count => Array.from({ length: 3 }, (_, index) => index < (count ?? 0));
+  const alignment = typeof source.alignment === 'string' && source.alignment.trim()
+    ? source.alignment
+    : source.alignment?.name || alignmentNames[source.alignmentId] || source.alignmentId || '';
 
   return convertExternalToAppFormat({
     name: source.name,
@@ -208,12 +221,12 @@ function convertDndBeyondCharacter(source) {
     saving_throws: savingThrows,
     skills,
     proficiency_bonus: proficiencyBonus,
-    hp_current: Math.max(0, maxHp - (source.removedHitPoints ?? 0)),
-    hp_max: maxHp,
+    hp_current: currentHp,
+    hp_max: baseMaxHp,
     hp_temp: source.temporaryHitPoints ?? 0,
     money: source.currencies,
     bio: {
-      alignment: source.alignmentId,
+      alignment,
       age: source.age,
       height: source.height,
       weight: source.weight,
@@ -322,6 +335,11 @@ export function convertExternalToAppFormat(source) {
   const bio = source.bio ?? {};
   const items = source.item_links ?? [];
   const armor = items.find(link => link.equipped && link.item?.ac);
+  const levelTotal = classes.reduce((total, link) => total + (link.level ?? 0), 0);
+  const conScore = Number(source.abilities?.constitution ?? 10);
+  const levelHpBonus = levelConBonus(levelTotal, conScore);
+  const baseHpMax = source.hp_max_override ?? source.hp_max ?? 0;
+  const hpMax = baseHpMax + levelHpBonus;
   let ac = source.ac_override;
   if (ac == null) {
     const armorAC = armor?.item.ac;
@@ -386,7 +404,7 @@ export function convertExternalToAppFormat(source) {
       [link.proficiency_type, link.armor_category || link.weapon_category || link.language || link.item?.name].filter(Boolean).join(': ')).join('\n') },
     armor_class: { value: text(ac) }, initiative: text(modifiers.dexterity),
     speed: { walk: walk ? `${walk.value}${walk.unit === 'feet' ? 'ft' : ` ${walk.unit}`}` : '' },
-    hp: { value: text(source.hp_current), max: text(source.hp_max_override ?? source.hp_max),
+    hp: { value: text(source.hp_current), max: text(hpMax),
       temp: text(source.hp_temp), hit_dice: hitDice.map(die => die.remaining).filter(Boolean).join(' / '),
       hit_dice_spent: hitDice.map(die => die.spent || die.total).filter(Boolean).join(' / ') },
     death_saves: source._deathSaveArrays ?? { successes: [false, false, false], failures: [false, false, false] },
